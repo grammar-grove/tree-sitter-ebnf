@@ -8,20 +8,19 @@
 (comment) @comment.block
 
 ;;;; Identifiers ;;;;
-(identifier) @variable.grammar
-
 ; Allow different highlighting for specific casings
-((identifier) @variable.grammar.pascal
- (#match? @variable.grammar.pascal "^[A-Z]"))
+((identifier) @symbol.grammar.upper
+ (#match? @symbol.grammar.upper "^[A-Z][A-Z0-9_]+$"))
 
-((identifier) @variable.grammar.camel
- (#match? @variable.grammar.camel "^[a-z]"))
+((identifier) @symbol.grammar.lower
+ (#match? @symbol.grammar.lower "^[a-z][a-z0-9_]+$"))
+((identifier) @symbol.grammar.pascal
+ (#match? @symbol.grammar.pascal "^[A-Z]"))
 
-((identifier) @variable.grammar.upper
- (#match? @variable.grammar.upper "^[A-Z][A-Z0-9_]+$"))
+((identifier) @symbol.grammar.camel
+ (#match? @symbol.grammar.camel "^[a-z]"))
 
-((identifier) @variable.grammar.lower
- (#match? @variable.grammar.lower "^[a-z][a-z0-9_]+$"))
+(identifier) @symbol.grammar
 
 ;;; Punctuation ;;;;
 [
