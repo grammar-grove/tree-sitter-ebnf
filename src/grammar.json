@@ -9,10 +9,6 @@
         "name": "syntax_rule"
       }
     },
-    "terminal": {
-      "type": "PATTERN",
-      "value": "'(?:[^'\\\\]|\\\\.)*'|\"(?:[^\"\\\\]|\\\\.)*\""
-    },
     "identifier": {
       "type": "PATTERN",
       "value": "[a-zA-Z][a-zA-Z0-9_]*"
@@ -23,7 +19,7 @@
     },
     "comment": {
       "type": "PATTERN",
-      "value": "\\(\\*[^*]*\\*+(?:[^)*][^*]*\\*+)*\\)"
+      "value": "\\(\\*([^*]|\\*+[^*)])*\\*+\\)"
     },
     "special_sequence": {
       "type": "PATTERN",
@@ -338,7 +334,12 @@
   ],
   "conflicts": [],
   "precedences": [],
-  "externals": [],
+  "externals": [
+    {
+      "type": "SYMBOL",
+      "name": "terminal"
+    }
+  ],
   "inline": [],
   "supertypes": [],
   "reserved": {}

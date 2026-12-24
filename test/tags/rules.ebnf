@@ -1,0 +1,7 @@
+(* A tiny arithmetic expression grammar. *)
+   expression = term , { "+" , term } ;
+(* ^ definition.function *)
+   term = digit , { digit } ;
+(* ^ definition.function *)
+   digit = "0" | "1" ;
+(* ^ definition.function *)

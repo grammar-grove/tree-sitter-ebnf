@@ -1,79 +1,37 @@
 # tree-sitter-ebnf
 
-EBNF grammar for [tree-sitter](https://github.com/tree-sitter/tree-sitter)
+[![CI](https://github.com/grammar-grove/tree-sitter-ebnf/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-ebnf/actions/workflows/ci.yml)
 
-## Reference
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for EBNF, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-This parser implements the EBNF syntax as described by the
-[ISO/IEC 14977:1996 standard](https://www.iso.org/standard/26153.html) with two
-notable differences:
+## Origin
 
-1. The ISO standard does not allow underscores `_` in meta-identifiers
-2. The ISO standard only allows characters from the
-   [ISO/IEC 646:1991 character set](https://www.iso.org/standard/4777.html)
+Taken from `crates/tree-sitter-ebnf` of [RubixDev/ebnf](https://github.com/RubixDev/ebnf), with the history of that directory only. The rest of that
+repository is GPL-3.0 and none of it is included. Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-## Usage in Neovim
+## Use
 
-### Parser Installation
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-The [nvim-treesitter plugin](https://github.com/nvim-treesitter/nvim-treesitter)
-does not include this parser
-[currently](https://github.com/nvim-treesitter/nvim-treesitter/pull/3574). To
-use it you must instead manually add it to your tree-sitter config and then
-install it with `:TSInstall ebnf` or by adding it to your `ensure_installed`
-list:
+## Develop
 
-```lua
-require('nvim-treesitter.parsers').get_parser_configs().ebnf = {
-    install_info = {
-        url = 'https://github.com/RubixDev/ebnf.git',
-        files = { 'src/parser.c' },
-        location = 'crates/tree-sitter-ebnf',
-        branch = 'main',
-    },
-}
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
 ```
 
-### File type detection
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
 
-You will likely also have to add the `ebnf` file type:
+## License
 
-```lua
-vim.filetype.add { extension = { ebnf = 'ebnf' } }
-```
-
-### Highlighting
-
-If you want to use this parser for highlighting, you will also have to add this
-repository as a plugin, for example for
-[packer.nvim](https://github.com/wbthomason/packer.nvim) add this:
-
-```lua
-use {
-    'RubixDev/ebnf',
-    rtp = 'crates/tree-sitter-ebnf',
-}
-```
-
-I also recommend customizing these highlights:
-
-- `@string.grammar`: terminal symbols enclosed with `'` or `"`, falls back to
-  `@string`
-- `@string.special.grammar`: special sequences enclosed with `?`, falls back to
-  `@string.special`
-- `@symbol.grammar`: non-terminal symbols, i.e., identifiers, falls back to
-  `@symbol`
-  - `@symbol.grammar.pascal`: non-terminal symbols in PascalCase
-  - `@symbol.grammar.camel`: non-terminal symbols in camelCase
-  - `@symbol.grammar.upper`: non-terminal symbols in UPPERCASE
-  - `@symbol.grammar.lower`: non-terminal symbols in lowercase
-
-As an example, here is my personal configuration:
-
-```lua
-vim.api.nvim_set_hl(0, '@string.special.grammar', { link = '@string.regex' })
-vim.api.nvim_set_hl(0, '@symbol.grammar.pascal', { link = '@type' })
-vim.api.nvim_set_hl(0, '@symbol.grammar.camel', { link = '@property' })
-vim.api.nvim_set_hl(0, '@symbol.grammar.upper', { link = '@constant' })
-vim.api.nvim_set_hl(0, '@symbol.grammar.lower', { link = '@parameter' })
-```
+[MIT](LICENSE), with the upstream author's copyright retained.

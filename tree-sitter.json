@@ -1,0 +1,28 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "ebnf",
+      "camelcase": "EBNF",
+      "scope": "source.ebnf",
+      "path": ".",
+      "file-types": ["ebnf"],
+      "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm",
+      "injection-regex": "^ebnf$"
+    }
+  ],
+  "metadata": {
+    "version": "0.2.0",
+    "license": "MIT",
+    "description": "EBNF grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "RubixDev"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-ebnf"
+    }
+  }
+}
