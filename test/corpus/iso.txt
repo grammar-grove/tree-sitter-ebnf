@@ -1,0 +1,65 @@
+==================
+Full stop terminator and other definition separators
+==================
+
+a = b / c ! d .
+
+---
+
+(syntax
+  (syntax_rule
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (identifier)
+        (identifier))
+      (identifier))))
+
+==================
+Empty alternatives
+==================
+
+a = | b | ;
+
+---
+
+(syntax
+  (syntax_rule
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (identifier)))))
+
+==================
+Alternative bracket symbols
+==================
+
+a = (/ b /), (: c :);
+
+---
+
+(syntax
+  (syntax_rule
+    (identifier)
+    (binary_expression
+      (group
+        (identifier))
+      (group
+        (identifier)))))
+
+==================
+Meta identifiers with spaces
+==================
+
+syntax rule = meta identifier, 3 * gap separator;
+
+---
+
+(syntax
+  (syntax_rule
+    (identifier)
+    (binary_expression
+      (identifier)
+      (binary_expression
+        (integer)
+        (identifier)))))

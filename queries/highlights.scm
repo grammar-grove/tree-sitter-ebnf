@@ -25,11 +25,14 @@
 ;;; Punctuation ;;;;
 [
  ";"
+ "."
  ","
 ] @punctuation.delimiter
 
 [
  "|"
+ "/"
+ "!"
  "*"
  "-"
 ] @operator
@@ -43,4 +46,8 @@
  "]"
  "{"
  "}"
+ "(/"
+ "/)"
+ "(:"
+ ":)"
 ] @punctuation.bracket
